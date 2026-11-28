@@ -5,7 +5,7 @@
 
 void cleanup(readText* lst) {
     for (int i=0; i < lst->count; i++) {
-        char *str = lst->myArray[i];
+        //char *str = lst->myArray[i];
         free(lst->myArray[i]);
     }
     free(lst);
