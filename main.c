@@ -1,10 +1,12 @@
 #include <stdio.h>
 #include <string.h>
 #include "readr.h"
+#include "2023_Day1/day1_23.h"
 
 void getOptions() {
-    printf("1: Read text file\n");
-    printf("2: View text file\n");
+    printf("r: Read text file\n");
+    printf("v: View text file\n");
+    printf("0: 2023 Day 1 Puzzle\n");
     printf("q: Quit\n");
 }
 
@@ -13,16 +15,16 @@ int* runModule(char *val, readText *data) {
     switch(*val) {
         case 'q':
             return NULL;
-        case '2':
+        case 'v':
             if (data == NULL) {
                 printf("No data loaded.\n");
                 break;
             }
             print_all_entries(data);
-            toRet = 2;
+            toRet = 1;
             break;
 
-        case '1':  
+        case 'r':  
             printf("Enter a file name to read in: ");
             char file[120];
             if (fgets(file,sizeof(file),stdin) != NULL) {
@@ -32,9 +34,18 @@ int* runModule(char *val, readText *data) {
             }
             toRet = 1;
             break;
+        case '0':
+            printf("Enter a regex pattern: ");
+            char ptn[120];
+            if (fgets(ptn,sizeof(ptn),stdin) != NULL) {
+                ptn[strcspn(ptn, "\n")] = '\0';
+                printf("Total is: %d\n",*procData(data,ptn));
+            }
+            toRet = 1;
+            break;
         default:
             printf("Invalid input - try again!\n");
-            toRet = -1;
+            toRet = 1;
     }
     int *ptr = &toRet;
     return ptr;

@@ -1,33 +1,37 @@
+#include <stddef.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <regex.h>
-#include "readr.h"
+#include "day1_23.h"
 
-int getNum(const int fwd, const char *str, const char *pattern);
-int match_regex(const char *string, const char *pattern);
+int* procData(const readText *data, char *pat) {
+    int tot = 0; // Initialize the value itslef
+    int *toRet = &tot; // Initialize a pointer to the value...
 
-int main(int argc, char *argv[]) {
-    int* ctPtr = initialize_read();
-    char** myArray = read(argv[1], ctPtr);
-
-    int tot = 0;
-    for (int i=0; i < *ctPtr; i++) {
-        char* str = myArray[i];
-        char* pat = "([0-9])";
-        int fDigit = getNum(1,str,pat);
-        int lDigit = getNum(0,str,pat);
-        tot += (10*fDigit)+lDigit;
+    // Read each line and append the result to tot
+    for (int i=0; i<data->count; i++) {
+        char *myStr = data->myArray[i];
+        
+        getNum(myStr,pat);
+        tot += (10*match_regex(myStr, pat) + 
+            match_regex(revString(myStr),pat));
+        //tot += getNum(1,data->myArray[i],"[0-9]");
     }
 
-    printf("Total is: %d", tot);
+    return toRet; // Return the pointer to the value
+
 }
 
-int getNum(const int fwd, const char* str, const char *pattern)  {
-    if (fwd) {
-        return match_regex(str, pattern);
-    } else {
-        return 0;
-    }
+void getNum(char* str, const char *pattern)  {
+    int dig;
+    char *rev = revString(str);
+    if (rev != NULL) {
+        //printf("Forward: %s; Backward: %s\n",str,revString(str));
+        //printf("The 10s digit for \"%s\" is %d; the 1s digit is %d.\n",str,
+        //    dig = match_regex(str,pattern), match_regex(rev,pattern));
+        free(rev);
+    } 
 }
 
 int match_regex(const char *string, const char *pattern) {
@@ -54,7 +58,23 @@ int match_regex(const char *string, const char *pattern) {
         char sub[len+1];
         memcpy(sub, string + matches.rm_so, len);
         sub[len] = '\0';
-        printf("Matched substring: %s\n", sub);
-        return 0;
+        //printf("Matched substring: %s\n", sub);
+        return atoi(sub);
     }
 }
+
+    char* revString(const char *str) {
+        size_t len = strlen(str);
+        char *temp = (char*)malloc(len+1);
+        if (temp==NULL){
+            printf("Memory allocation for reverse string failed.\n");
+            exit(0);
+        }
+
+        for (size_t i = 0; i < len; i++) {
+            temp[i] = str[len-1-i];
+        }
+
+        temp[len] = '\0';
+        return temp;
+    }
