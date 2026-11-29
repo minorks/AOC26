@@ -1,7 +1,9 @@
 #pragma once
 
+#include <stdatomic.h>
 #define MAX_BUF_SIZE 128
-#define ARRAY_MULTIPLIER 3
+#define ARRAY_MULT_TEST 3
+#define ARRAY_MULT_PROD 500
 
 /**
 * Struct representing a (dynamic) array of pointers
@@ -24,5 +26,5 @@ void cleanup(readText *lst);
 
 void print_all_entries(const readText *lst);
 readText extendArray(readText *arr, int *max);
-readText read(char *fName);
+readText read(char *fName, char isTest);
 //int* initialize_read();

@@ -35,13 +35,13 @@ readText extendArray(readText* lst, int* max) {
     return(*lst);
 }
 
-readText read(char *fName) {
+readText read(char *fName, char isTest) {
     readText lst;
 
     // Initialize an array of pointers to character arrays with initial
-    int max = ARRAY_MULTIPLIER;
+    int max = (isTest == '1') ? ARRAY_MULT_TEST : ARRAY_MULT_PROD;
     int* maxPtr = &max;
-    lst.myArray = (char **)malloc(ARRAY_MULTIPLIER * sizeof(char *)); 
+    lst.myArray = (char **)malloc(max * sizeof(char *)); 
     //char **array = (char **)malloc(ARRAY_MULTIPLIER * sizeof(char *)); 
     if (lst.myArray == NULL) {
         printf("Failed to allocate memory for array.");

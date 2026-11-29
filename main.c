@@ -10,7 +10,7 @@ void getOptions() {
     printf("q: Quit\n");
 }
 
-int* runModule(char *val, readText *data) {
+int* runModule(char *val, readText *data, char* isTest) {
     int toRet;
     switch(*val) {
         case 'q':
@@ -29,7 +29,7 @@ int* runModule(char *val, readText *data) {
             char file[120];
             if (fgets(file,sizeof(file),stdin) != NULL) {
                 file[strcspn(file, "\n")] = '\0';
-                readText temp = read(file);
+                readText temp = read(file, *isTest);
                 *data = temp;
             }
             toRet = 1;
@@ -53,7 +53,21 @@ int* runModule(char *val, readText *data) {
 
 int main() {
     printf("Welcome to Kyle's Advent of Code program!\n");
-    char resp[3];
+
+    char isTest[10];
+    printf("Is this a production run? 0 for 'yes', 1 for 'no': ");
+    while (1) {
+        if(fgets(isTest,sizeof(isTest),stdin) != NULL) {
+            isTest[strcspn(isTest,"\n")] = '\0';
+        }
+        if (isTest[0] == '0' || isTest[0] == '1') {
+            break;
+        } else {
+            printf("Invalid entry - please select '0' for production mode and '1' otherwise: ");
+        }
+    }
+
+    char resp[10];
     readText data;
     int* val;
     getOptions();
@@ -61,7 +75,7 @@ int main() {
     while(1) {
         if(fgets(resp,sizeof(resp),stdin) != NULL) {
             resp[strcspn(resp, "\n")] = '\0';
-            val = runModule(resp,&data);
+            val = runModule(resp,&data,isTest);
             if (val == NULL) {
                 printf("Exiting program!\n");
                 return 0; // Exit program
